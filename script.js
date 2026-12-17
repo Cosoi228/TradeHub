@@ -204,3 +204,118 @@ function getAcconts() {
     return
 JSON.parse(localStorage.getItem("tradehub_accounts") || "[]");
 }
+
+// ==================================
+// TRADEHUB FAVORITES SYSTEM
+// ==================================
+
+const FAVORITES_KEY = "tradehub_favorites";
+
+// Получить избранное
+function getFavorites() {
+    try {
+        return JSON.parse(
+            localStorage.getItem(FAVORITES_KEY)
+        ) || [];
+    } catch (error) {
+        return [];
+    }
+}
+
+// Сохранить избранное
+function saveFavorites(favorites) {
+    localStorage.setItem(
+        FAVORITES_KEY,
+        JSON.stringify(favorites)
+    );
+}
+
+// Создать искры
+function createSparks(button) {
+    const sparksCount = 8;
+
+    for (let i = 0; i < sparksCount; i++) {
+        const spark = document.createElement("span");
+
+        spark.className = "favorite-spark";
+
+        const angle = (i / sparksCount) * Math.PI * 2;
+        const distance = 25 + Math.random() * 12;
+
+        const x = Math.cos(angle) * distance;
+        const y = Math.sin(angle) * distance;
+
+        spark.style.setProperty("--spark-x", `${x}px`);
+        spark.style.setProperty("--spark-y", `${y}px`);
+
+        button.appendChild(spark);
+
+        spark.addEventListener("animationend", () => {
+            spark.remove();
+        });
+    }
+}
+
+// Обновить звёзды на карточках
+function updateFavoriteButtons() {
+    const favorites = getFavorites();
+
+    document.querySelectorAll(".favorite-btn").forEach(button => {
+        const id = button.dataset.id;
+        const isFavorite = favorites.some(item => item.id === id);
+
+        button.classList.toggle("active", isFavorite);
+        button.setAttribute("aria-pressed", String(isFavorite));
+    });
+}
+
+// Добавление и удаление из избранного
+document.addEventListener("click", function(e) {
+    const button = e.target.closest(".favorite-btn");
+
+    if (!button) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+
+    const id = button.dataset.id;
+    const name = button.dataset.name;
+
+    if (!id) return;
+
+    let favorites = getFavorites();
+
+    const exists = favorites.some(item => item.id === id);
+
+    if (exists) {
+        // Удаление
+        favorites = favorites.filter(item => item.id !== id);
+
+        button.classList.remove("active");
+        button.setAttribute("aria-pressed", "false");
+
+    } 
+    else {
+        // Добавление
+        favorites.push({
+            Id: id,
+            Name: name
+        });
+
+        button.classList.add("active");
+        button.setAttribute("aria-pressed", "true");
+
+        // Анимация искр
+        createSparks(button);
+    }
+
+    saveFavorites(favorites);
+});
+
+// Восстановить избранное после загрузки страницы
+updateFavoriteButtons();
+
+function getAcconts() {
+    return
+JSON.parse(localStorage.getItem("tradehub_accounts") || "[]");
+}
