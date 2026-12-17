@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+<title>TradeHub — Игровой маркетплейс</title>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <div class="header-left">
+        <button class="header-btn"
+                onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">
+            ☰ Каталог
+        </button>
+    </div>
+
+    <div class="logo">
+        <img src="images/logo.png" alt="TradeHub">
+        TRADE<span>HUB</span>
+    </div>
+
+    <div class="header-right">
+        <button class="header-btn"
+                onclick="alert('Раздел избранного')">
+            ♡ Избранное
+        </button>
+
+        <button class="login-btn"
+                onclick="openAuth()">
+            Войти
+        </button>
+    </div>
+</header>
+
+<!-- SEARCH -->
+
+<div class="search-section">
+    <div class="search-box">
+        <span>⌕</span>
+        <input
+            type="text"
+            id="search"
+            placeholder="Поиск игр, товаров и услуг..."
+        >
+    </div>
+</div>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero">
+    <div>
+        <h1>Всё для твоих любимых игр</h1>
+
+        <p>
+            Покупай, продавай и обменивай игровые товары
+            в одном месте.
+        </p>
+
+        <button class="primary-btn"
+                onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">
+            Перейти в каталог →
+        </button>
+    </div>
+
+    <div class="hero-decoration">TH</div>
+</section>
+
+<!-- POPULAR GAMES -->
+
+<section class="section" id="games">
+
+    <h2 class="section-title">Популярные игры</h2>
+
+    <div class="games-grid">
+
+        <div class="game" data-name="cs2 counter strike">
+            <div class="game-name">CS2</div>
+            <div class="game-image cs2">
+                <img src="images/game-cs2.jpg" alt="CS2">
+            </div>
+        </div>
+
+        <div class="game" data-name="dota 2">
+            <div class="game-name">Dota 2</div>
+            <div class="game-image dota">
+                <img src="images/game-dota2.jpg" alt="Dota 2">
+            </div>
+        </div>
+
+        <div class="game" data-name="minecraft">
+            <div class="game-name">Minecraft</div>
+            <div class="game-image minecraft">
+                <img src="images/game-minecraft.jpg" alt="Minecraft">
+            </div>
+        </div>
+
+        <div class="game" data-name="steam">
+            <div class="game-name">Steam</div>
+            <div class="game-image steam">
+                <img src="images/game-steam.jpg" alt="Steam">
+            </div>
+        </div>
+
+        <div class="game" data-name="genshin genshin impact">
+            <div class="game-name">Genshin</div>
+            <div class="game-image genshin">
+                <img src="images/game-genshin.jpg" alt="Genshin Impact">
+            </div>
+        </div>
+
+        <div class="game" data-name="другие другие игры">
+            <div class="game-name">Другие</div>
+            <div class="game-image other">
+                ▦ →
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- POPULAR OFFERS -->
+
+<section class="section" id="offers">
+
+    <h2 class="section-title">
+        Популярные предложения
+    </h2>
+
+    <div class="offers-grid">
+
+        <article class="product-card"
+                 data-name="ak-47 redline cs2">
+
+            <div class="product-image product-1">
+                <img src="images/product-ak47.jpg" alt="AK-47 Redline">
+            </div>
+
+            <div class="product-info">
+                <h3>AK-47 | Redline</h3>
+                <div class="price">2000</div>
+                <div class="seller">Магазин Смайлова</div>
+                <button class="buy-btn"
+                        onclick="buyProduct('AK-47 | Redline', 2000)">
+                    Купить
+                </button>
+            </div>
+        </article>
+
+        <article class="product-card"
+                 data-name="awp asiimov cs2">
+
+            <div class="product-image product-2">
+                <img src="images/product-awp.jpg" alt="AWP Asiimov">
+            </div>
+
+            <div class="product-info">
+                <h3>AWP | Asiimov</h3>
+                <div class="price">12000</div>
+                <div class="seller">Андрей Купил</div>
+                <button class="buy-btn"
+                        onclick="buyProduct('AWP | Asiimov', 12000)">
+                    Купить
+                </button>
+            </div>
+        </article>
+
+        <article class="product-card"
+                 data-name="arcana dota 2">
+
+            <div class="product-image product-3">
+                <img src="images/product-arcana.jpg" alt="Arcana">
+            </div>
+
+            <div class="product-info">
+                <h3>Arcana Dota 2</h3>
+                <div class="price">1500</div>
+                <div class="seller">Я Лил</div>
+                <button class="buy-btn"
+                        onclick="buyProduct('Arcana Dota 2', 1500)">
+                    Купить
+                </button>
+            </div>
+        </article>
+
+        <article class="product-card"
+                 data-name="steam аккаунт">
+
+            <div class="product-image product-4">
+                <img src="images/product-steam.jpg" alt="Steam">
+            </div>
+
+            <div class="product-info">
+                <h3>Steam аккаунт</h3>
+                <div class="price">2400</div>
+                <div class="seller">Сорокин</div>
+                <button class="buy-btn"
+                        onclick="buyProduct('Steam аккаунт', 2400)">
+                    Купить
+                </button>
+            </div>
+        </article>
+
+    </div>
+
+    <div class="empty-message" id="empty">
+        Ничего не найдено.
+    </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-logo">
+        <img src="images/logo.png" alt="TradeHub">
+        TRADE<span>HUB</span>
+    </div>
+
+    <nav class="footer-links">
+        <a href="#buyers">покупателям</a>
+        <a href="#sellers">продавцам</a>
+        <a href="#support">поддержка</a>
+        <a href="#contacts">Контакты</a>
+    </nav>
+
+</footer>
+
+<div class="auth-overlay" id="authOverlay">
+    <div class="auth-modal">
+        <button class="auth-close" id="authClose">×</button>
+
+        <div class="auth-logo">
+            TRADE<span>HUB</span>
+        </div>
+
+        <h2 id="authTitle">Добро пожаловать!</h2>
+        <p id="authSubtitle">Войди в свой аккаунт TradeHub</p>
+
+        <form id="loginForm">
+            <input id="loginEmail" type="email"
+                   Placeholder="Электронная почта" required>
+
+            <input id="loginPassword" type="password"
+                   Placeholder="Пароль" required>
+
+            <button type="submit" class="auth-submit">Войти</button>
+        </form>
+
+        <form id="registerForm" hidden>
+            <input id="regName" type="text"
+                   Placeholder="Имя пользователя"
+                   Minlength="2" maxlength="30" required>
+
+            <input id="regEmail" type="email"
+                   Placeholder="Электронная почта" required>
+
+            <input id="regPassword" type="password"
+                   Placeholder="Пароль (от 6 символов)"
+                   Minlength="6" required>
+
+            <button type="submit" class="auth-submit">
+                Зарегистрироваться
+            </button>
+        </form>
+
+        <div id="authMessage"></div>
+
+        <div class="auth-switch">
+            <span id="switchText">Нет аккаунта?</span>
+            <button id="switchAuth" type="button">Регистрация</button>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
