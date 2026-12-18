@@ -33,6 +33,7 @@ searchInput.addEventListener('input', function() {
 
 });
 
+
 // ПОКУПКА
 
 function buyProduct(name, price) {
@@ -298,8 +299,8 @@ document.addEventListener("click", function(e) {
     else {
         // Добавление
         favorites.push({
-            Id: id,
-            Name: name
+            id: id,
+            name: name
         });
 
         button.classList.add("active");
@@ -310,12 +311,226 @@ document.addEventListener("click", function(e) {
     }
 
     saveFavorites(favorites);
+
+    // Синхронизация звёздочек на всех карточках сайта //
+    document.querySelectorAll(".favorite-btn").forEach(btn => {
+        if (btn.dataset.id === id) {
+            const isFavorite = favorites.some(item => item.id === id);
+            btn.classList.toggle("active", isFavorite);
+            btn.setAttribute("aria-pressed", String(isFavorite));
+        }
+});
+
+// Если сейчас открыто избранное — обновляем карточки
+const favoritesPage = document.getElementById("favoritesPage");
+
+if (favoritesPage && favoritesPage.classList.contains("visible")) {
+    renderFavorites();
+}
+
 });
 
 // Восстановить избранное после загрузки страницы
 updateFavoriteButtons();
 
-function getAcconts() {
-    return
-JSON.parse(localStorage.getItem("tradehub_accounts") || "[]");
+// =====================================
+// TRADEHUB — ДОПОЛНИТЕЛЬНЫЕ ИГРЫ
+// =====================================
+
+// Открытие страницы дополнительных игр
+function openOtherGames() {
+    const mainPage = document.getElementById("mainPage");
+    const otherPage = document.getElementById("otherGamesPage");
+
+    if (!mainPage || !otherPage) {
+        console.error("Не найдена страница mainPage или otherGamesPage");
+        return;
+    }
+
+    mainPage.style.display = "none";
+    otherPage.classList.add("visible");
+
+    window.scrollTo(0, 0);
 }
+
+// Возврат на главную страницу
+function closeOtherGames() {
+    const mainPage = document.getElementById("mainPage");
+    const otherPage = document.getElementById("otherGamesPage");
+
+    if (!mainPage || !otherPage) {
+        console.error("Не найдена страница для возврата");
+        return;
+    }
+
+    otherPage.classList.remove("visible");
+    mainPage.style.display = "";
+
+    window.scrollTo(0, 0);
+}
+
+// Выбор дополнительной игры
+function selectOtherGame(gameName) {
+    alert(
+        "TradeHub\n\n" +
+        "Вы выбрали: " + gameName + "\n\n" +
+        "Каталог товаров этой игры скоро появится!"
+    );
+}
+
+// Проверка HTML-элементов при загрузке
+document.addEventListener("DOMContentLoaded", function() {
+
+    const mainPage = document.getElementById("mainPage");
+    const otherPage = document.getElementById("otherGamesPage");
+
+    if (!mainPage) {
+        console.error("Ошибка: отсутствует mainPage");
+    }
+
+    if (!otherPage) {
+        console.error("Ошибка: отсутствует otherGamesPage");
+    }
+
+});
+
+
+/* ===== TRADEHUB FAVORITES PAGE ===== */
+
+function openFavorites() {
+    const mainPage = document.getElementById("mainPage");
+    const otherPage = document.getElementById("otherGamesPage");
+    const favoritesPage = document.getElementById("favoritesPage");
+
+    if (!mainPage || !favoritesPage) {
+        console.error("Не найдена страница избранного");
+        return;
+    }
+
+    mainPage.style.display = "none";
+
+    if (otherPage) {
+        otherPage.classList.remove("visible");
+    }
+
+    favoritesPage.classList.add("visible");
+
+    renderFavorites();
+
+    window.scrollTo(0, 0);
+}
+
+function closeFavorites() {
+    const mainPage = document.getElementById("mainPage");
+    const favoritesPage = document.getElementById("favoritesPage");
+
+    if (!mainPage || !favoritesPage) return;
+
+    favoritesPage.classList.remove("visible");
+    mainPage.style.display = "";
+
+    window.scrollTo(0, 0);
+}
+
+function renderFavorites() {
+    const container = document.getElementById("favoritesContainer");
+    if (!container) return;
+
+    const favorites = getFavorites();
+
+    container.innerHTML = "";
+
+    if (!favorites.length) {
+    const empty = document.createElement("div");
+    empty.className = "favorites-empty";
+
+    const title = document.createElement("h3");
+    title.textContent = "Здесь пока пусто";
+
+    const description = document.createElement("p");
+    description.textContent = "Добавляй понравившиеся товары в избранное!";
+
+    empty.appendChild(title);
+    empty.appendChild(description);
+    container.appendChild(empty);
+
+    return;
+}
+
+    favorites.forEach(item => {
+        const buttons = document.querySelectorAll(
+            ".product-card .favorite-btn"
+        );
+
+        let originalButton = null;
+
+        buttons.forEach(button => {
+            if (button.dataset.id === item.id) {
+                originalButton = button;
+            }
+        });
+
+        if (!originalButton) return;
+
+        const originalCard = originalButton.closest(".product-card");
+        if (!originalCard) return;
+
+        const card = originalCard.cloneNode(true);
+
+        card.querySelectorAll("[id]").forEach(element => {
+            element.removeAttribute("id");
+        });
+
+        container.appendChild(card);
+    });
+
+    if (!container.children.length) {
+    const empty = document.createElement("div");
+    empty.className = "favorites-empty";
+
+    const title = document.createElement("h3");
+    title.textContent = "Товары не найдены";
+
+    const description = document.createElement("p");
+    description.textContent = "Возможно, исходные карточки были удалены.";
+
+    empty.appendChild(title);
+    empty.appendChild(description);
+    container.appendChild(empty);
+    }
+}
+
+// ===== CONTACTS PAGE =====
+
+window.openContacts = function() {
+    const mainPage = document.getElementById("mainPage");
+    const otherPage = document.getElementById("otherGamesPage");
+    const favoritesPage = document.getElementById("favoritesPage");
+    const contactsPage = document.getElementById("contactsPage");
+
+    if (!mainPage || !contactsPage) {
+        console.error("Не найдена mainPage или contactsPage");
+        return;
+    }
+
+    mainPage.style.display = "none";
+
+    if (otherPage) otherPage.classList.remove("visible");
+    if (favoritesPage) favoritesPage.classList.remove("visible");
+
+    contactsPage.classList.add("visible");
+
+    window.scrollTo(0, 0);
+};
+
+window.closeContacts = function() {
+    const mainPage = document.getElementById("mainPage");
+    const contactsPage = document.getElementById("contactsPage");
+
+    if (!mainPage || !contactsPage) return;
+
+    contactsPage.classList.remove("visible");
+    mainPage.style.display = "";
+
+    window.scrollTo(0, 0);
+};
