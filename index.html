@@ -11,7 +11,7 @@
 <body>
 
 <!-- HEADER -->
-
+<div id="mainPage">
 <header>
     <div class="header-left">
         <button class="header-btn"
@@ -26,9 +26,9 @@
     </div>
 
     <div class="header-right">
-        <button class="header-btn"
-                onclick="alert('Раздел избранного')">
-            ♡ Избранное
+        <button class="nav-button favorites-nav-btn" onclick="openFavorites()">
+            <span>☆</span>
+            Избранное
         </button>
 
         <button class="login-btn"
@@ -116,10 +116,10 @@
             </div>
         </div>
 
-        <div class="game" data-name="другие другие игры">
+        <div class="game other-game" data-name="другие другие игры" onclick="openOtherGames()">
             <div class="game-name">Другие</div>
             <div class="game-image other">
-                ▦ →
+                <span class="other-icon"><img src="images/otehr.svg" alt="otehr"></span>
             </div>
         </div>
 
@@ -268,7 +268,11 @@
         <a href="#buyers">покупателям</a>
         <a href="#sellers">продавцам</a>
         <a href="#support">поддержка</a>
-        <a href="#contacts">Контакты</a>
+        <div class="footer-contacts">
+            <a href="#" onclick="openContacts(); return false;">
+                Контакты
+            </a>
+        </div>
     </nav>
 
 </footer>
@@ -319,6 +323,156 @@
         </div>
     </div>
 </div>
+</div>
+
+<!-- СТРАНИЦА ДРУГИХ ИГР -->
+
+<section id="otherGamesPage" class="other-games-page">
+
+    <div class="other-header">
+        <div class="other-title">
+            <h2 class="section-title">Другие игры</h2>
+            <p>Выбери игру, чтобы посмотреть предложения</p>
+        </div>
+        
+        <button onclick="closeOtherGames()" class="back-button">
+            <span class="back-arrow">←</span>
+            Назад
+        </button>
+    </div>
+
+    <div class="games-grid">
+
+    <div class="game" onclick="selectOtherGame('Rust')">
+        <div class="game-name">Rust</div>
+        <div class="game-image">
+            <img src="images/rust.webp" alt="Rust">
+        </div>
+    </div>
+
+    <div class="game" onclick="selectOtherGame('PUBG')">
+        <div class="game-name">PUBG</div>
+        <div class="game-image">
+            <img src="images/PUBG.jpeg" alt="PUBG">
+        </div>
+    </div>
+
+    <div class="game" onclick="selectOtherGame('Roblox')">
+        <div class="game-name">Roblox</div>
+        <div class="game-image">
+            <img src="images/roblox.jpg" alt="Roblox">
+        </div>
+    </div>
+
+    <div class="game" onclick="selectOtherGame('GTA V')">
+        <div class="game-name">GTA V</div>
+        <div class="game-image">
+            <img src="images/GTA_5.jpg" alt="GTA V">
+        </div>
+    </div>
+
+    <div class="game" onclick="selectOtherGame('Fortnite')">
+        <div class="game-name">Fortnite</div>
+        <div class="game-image">
+            <img src="images/Fortnait.webp" alt="Fortnite">
+        </div>
+    </div>
+
+    <div class="game" onclick="selectOtherGame('Valorant')">
+        <div class="game-name">Valorant</div>
+        <div class="game-image">
+            <img src="images/valorant.jpg" alt="Valorant">
+        </div>
+    </div>
+
+    <div class="game" onclick="selectOtherGame('Escape from Tarkov')">
+        <div class="game-name">Escape from Tarkov</div>
+        <div class="game-image">
+            <img src="images/Tarkov.webp" alt="Escape from Tarkov">
+        </div>
+    </div>
+
+    <div class="game" onclick="selectOtherGame('War Thunder')">
+        <div class="game-name">War Thunder</div>
+        <div class="game-image">
+            <img src="images/WarTunder.jpg" alt="War Thunder">
+        </div>
+    </div>
+
+</div>
+
+    </div>
+
+</section>
+
+<section id="favoritesPage" class="favorites-page">
+
+    <div class="favorites-header">
+        <div class="favorites-title">
+            <h2 class="section-title">Избранное</h2>
+            <p>Товары, которые ты сохранил</p>
+        </div>
+
+        <button onclick="closeFavorites()" class="back-button">
+            <span>←</span>
+            Назад
+        </button>
+    </div>
+
+    <div id="favoritesContainer" class="favorites-container">
+    </div>
+
+</section>
+
+<!-- Страница контактов -->
+
+<section id="contactsPage" class="contacts-page">
+
+    <div class="contacts-header">
+        <div>
+            <h2 class="section-title">Связаться с нами</h2>
+            <p>Есть вопросы или предложения? Мы на связи.</p>
+        </div>
+
+        <button onclick="closeContacts()" class="back-button">
+            <span>←</span>
+            Назад
+        </button>
+    </div>
+
+    <div class="contacts-content">
+
+        <div class="contact-card">
+            <div class="contact-icon">✉</div>
+            <h3>Электронная почта</h3>
+            <p>Напишите нам по любым вопросам.</p>
+            <a href="mailto:rudobro72@gmail.com">rudobro72@gmail.com</a>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-icon">✈</div>
+            <h3>Telegram</h3>
+            <p>Свяжитесь с нами напрямую.</p>
+            <a href="https://t.me/@Cosishko" target="_blank">
+                Написать в Telegram
+            </a>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-icon">◆</div>
+            <h3>TradeHub</h3>
+            <p>Игровой маркетплейс, созданный для удобной торговли.</p>
+            <span>Мы ценим каждого пользователя.</span>
+        </div>
+
+    </div>
+
+    <div class="contact-bottom">
+        <h3>Остались вопросы?</h3>
+        <p>Будем рады получить ваши предложения по улучшению TradeHub.</p>
+    </div>
+
+</section>
 
 </body>
 </html>
